@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-bg: #ffffff;
+    --color-text: #0f172a;
+    --color-surface: #f1f5f9;
+    --color-border: #e2e8f0;
+    --color-primary: #6366f1;
+    --color-accent: #f59e0b;
+    --color-muted-foreground: #64748b;
+  }
+  .dark {
+    --color-bg: #0f172a;
+    --color-text: #e2e8f0;
+    --color-surface: #1e293b;
+    --color-border: #334155;
+    --color-primary: #818cf8;
+    --color-accent: #fbbf24;
+    --color-muted-foreground: #94a3b8;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color 0.3s, color 0.3s;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* ==================== CURSOR RULES ==================== */
+
+  /* All interactive elements get pointer */
+  button,
+  a,
+  [role="button"],
+  [onclick],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  select,
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+
+  /* Children of interactive elements inherit pointer */
+  a *,
+  button *,
+  [role="button"] *,
+  [onclick] *,
+  label[for] * {
+    cursor: pointer;
+  }
+
+  /* Disabled state */
+  button:disabled,
+  [role="button"]:disabled,
+  a[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  button:disabled *,
+  [role="button"]:disabled *,
+  a[aria-disabled="true"] * {
+    cursor: not-allowed;
+  }
+
+  /* Text inputs */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="url"],
+  input[type="tel"],
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+  }
+
+  /* Tooltip triggers */
+  [data-tooltip-trigger],
+  .cursor-help {
+    cursor: help;
+  }
+
+  /* Explicit cursor utility classes */
+  .cursor-pointer { cursor: pointer; }
+  .cursor-default { cursor: default; }
+  .cursor-text { cursor: text; }
+  .cursor-not-allowed { cursor: not-allowed; }
+  .cursor-help { cursor: help; }
+  .cursor-grab { cursor: grab; }
+  .cursor-grabbing { cursor: grabbing; }
+  .cursor-move { cursor: move; }
+  .cursor-wait { cursor: wait; }
+}
+
+@layer utilities {
+  .bg-background {
+    background-color: var(--color-bg);
+  }
+  .text-foreground {
+    color: var(--color-text);
+  }
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+  .border-border {
+    border-color: var(--color-border);
+  }
+  .text-primary {
+    color: var(--color-primary);
+  }
+  .bg-primary {
+    background-color: var(--color-primary);
+  }
+  .text-muted-foreground {
+    color: var(--color-muted-foreground);
+  }
+}
+
+/* ==================== SCROLLBAR STYLES ==================== */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-default {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.scrollbar-default::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-default::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-default::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+}
+
+.scrollbar-default::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-muted-foreground);
+}
+
+/* ==================== FORM CONTAINER FIXES ==================== */
+.form-container {
+  overflow: visible !important;
+}
+
+.form-section {
+  overflow: visible !important;
+}
+
+.collapsible-content {
+  overflow: visible !important;
+}
+
+/* ==================== REDUCED MOTION ==================== */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ==================== HIGH CONTRAST ==================== */
+.high-contrast {
+  --color-bg: #000000;
+  --color-text: #ffffff;
+  --color-surface: #1a1a1a;
+  --color-border: #ffffff;
+  --color-primary: #ffff00;
+  --color-accent: #00ffff;
+  --color-muted-foreground: #cccccc;
+}
+
+.high-contrast .dark {
+  --color-bg: #000000;
+  --color-text: #ffffff;
+  --color-surface: #1a1a1a;
+  --color-border: #ffffff;
+  --color-primary: #ffff00;
+  --color-accent: #00ffff;
+  --color-muted-foreground: #cccccc;
+}
+
+.high-contrast img,
+.high-contrast video {
+  filter: contrast(1.2);
+}
+
+.high-contrast button,
+.high-contrast a,
+.high-contrast input,
+.high-contrast select,
+.high-contrast textarea {
+  border-width: 2px;
+}
+
+.high-contrast button:focus-visible,
+.high-contrast a:focus-visible,
+.high-contrast input:focus-visible,
+.high-contrast select:focus-visible,
+.high-contrast textarea:focus-visible {
+  outline: 3px solid #ffff00;
+  outline-offset: 2px;
+}
+

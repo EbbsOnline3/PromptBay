@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+backend/dist/
+promptbay/dist/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+backend/.env
+promptbay/.env
+
+# SQLite databases and transient journal files
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# Logs and runtime output
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# TypeScript / tool caches
+*.tsbuildinfo
+.vite/
+.cache/
+
+# Local editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.sw?
+
+# Local agent/concord state
+.concord/
+.agents/
